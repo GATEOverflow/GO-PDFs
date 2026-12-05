@@ -1,27 +1,45 @@
-GITHUB_TOKEN=$GH_TOKEN
+#!/bin/bash
+set -euo pipefail
 
-delete_asset() {
-    ASSET_NAME=$1
-    # List assets for the release and extract the asset ID for the given name
-    ASSET_ID=$(curl -H "Authorization: token $GITHUB_TOKEN" \
-    https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/releases/$RELEASE_ID/assets | \
-    jq -r ".[] | select(.name==\"$ASSET_NAME\") | .id")
+: "${GH_TOKEN:?GH_TOKEN is required}"
+: "${REPO_OWNER:?REPO_OWNER is required}"
+: "${REPO_NAME:?REPO_NAME is required}"
+: "${RELEASE_ID:?RELEASE_ID is required}"
+: "${ASSET_NAME:?ASSET_NAME is required}"
 
-    # Check if the asset was found and delete it
-    if [ -n "$ASSET_ID" ]; then
-        echo "Found asset '$ASSET_NAME' with ID $ASSET_ID. Deleting it..."
-        curl -X DELETE -H "Authorization: token $GITHUB_TOKEN" \
-        https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/releases/assets/$ASSET_ID
-        echo "Asset deleted."
-    else
-        echo "Asset '$ASSET_NAME' not found in release $RELEASE_ID."
-    fi
-}
+pdf_path=${MLC_PDF_FILE_PATH:-$ASSET_NAME}
+if [[ ! -s "$pdf_path" ]]; then
+    printf 'PDF not found or empty: %s\n' "$pdf_path" >&2
+    exit 1
+fi
 
-delete_asset $ASSET_NAME
+pdf_name=${pdf_path##*/}
+asset_stem=${ASSET_NAME%.pdf}
+if [[ "$pdf_name" == *_with_answers*.pdf ]]; then
+    asset_stem=${asset_stem}_with_answers
+fi
+if [[ "$pdf_name" == *_no-notes*.pdf ]]; then
+    asset_stem=${asset_stem}_no-notes
+fi
+if [[ "$pdf_name" == *_per-question*.pdf ]]; then
+    asset_stem=${asset_stem}_per-question
+fi
+ASSET_NAME=${asset_stem}.pdf
 
-curl -X POST \
--H "Authorization: token $GH_TOKEN" \
--H "Content-Type: application/octet-stream" \
---data-binary @$ASSET_NAME \
-"https://uploads.github.com/repos/$REPO_OWNER/$REPO_NAME/releases/$RELEASE_ID/assets?name=$ASSET_NAME"
+api="https://api.github.com/repos/$REPO_OWNER/$REPO_NAME"
+assets=$(curl --fail --silent --show-error --location \
+    -H "Authorization: Bearer $GH_TOKEN" \
+    "$api/releases/$RELEASE_ID/assets?per_page=100")
+asset_id=$(jq -er --arg name "$ASSET_NAME" 'if type == "array" then ([.[] | select(.name == $name) | .id] | first // "") else error("Invalid asset list") end' <<< "$assets")
+
+if [[ -n "$asset_id" ]]; then
+    curl --fail --silent --show-error --location -X DELETE \
+        -H "Authorization: Bearer $GH_TOKEN" "$api/releases/assets/$asset_id"
+fi
+
+asset_name_encoded=$(jq -rn --arg name "$ASSET_NAME" '$name | @uri')
+curl --fail --silent --show-error --location -X POST \
+    -H "Authorization: Bearer $GH_TOKEN" \
+    -H 'Content-Type: application/pdf' \
+    --data-binary "@$pdf_path" \
+    "https://uploads.github.com/repos/$REPO_OWNER/$REPO_NAME/releases/$RELEASE_ID/assets?name=$asset_name_encoded"

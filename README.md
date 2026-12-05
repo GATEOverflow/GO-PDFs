@@ -59,6 +59,28 @@ mlcr make,go,pdf,_go-cse,_vol2
 mlcr make,go,pdf,_go-em
 ```
 
+### Aptitude Overflow
+
+The three volumes cover Quantitative Aptitude, English Language, and Analytical and Other Aptitude, respectively. The nightly book generation supplies their HTML files to the PDF pipeline.
+
+```bash
+mlcr make,go,pdf,_go-aptitude,_vol1
+mlcr make,go,pdf,_go-aptitude,_vol2
+mlcr make,go,pdf,_go-aptitude,_vol3
+```
+
+Add `--release=on` and set `GH_TOKEN` to update the corresponding asset in the aptitude release. The scheduled GitHub Actions workflow uses its repository token and requires the `intel-spr` runner to have access to the private HTML source.
+
+Use the same HTML to make PDF variants:
+
+```bash
+mlcr make,go,pdf,_go-aptitude,_vol1 --no_notes=yes
+mlcr make,go,pdf,_go-aptitude,_vol1 --page_break_questions=yes
+mlcr make,go,pdf,_go-aptitude,_vol1 --no_notes=yes --page_break_questions=yes
+```
+
+The options hide category notes and start each question on a new page, respectively. A long question can still span multiple pages. Output filenames and release assets receive `_no-notes` and/or `_per-question` suffixes.
+
 ### GO DA
 
 ```

@@ -1,0 +1,27 @@
+name: Update aptitude PDFs
+
+on:
+  schedule:
+    - cron: '30 18 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  aptitude-pdf:
+    runs-on: intel-spr
+    strategy:
+      fail-fast: false
+      matrix:
+        volume: [1, 2, 3]
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MLCFlow
+        run: |
+          pip install mlc-scripts
+          mlc pull repo gateoverflow@go-pdfs
+      - name: Build and release volume
+        run: mlcr make,go,pdf,_go-aptitude,_vol${{ matrix.volume }} --release=on --quiet

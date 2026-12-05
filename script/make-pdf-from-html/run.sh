@@ -9,9 +9,13 @@ echo "Running: "
 echo "${MLC_RUN_CMD}"
 echo ""
 
+if [[ -n "${MLC_GO_PDF_CSS_PATH:-}" ]]; then
+  trap 'rm -f -- "$MLC_GO_PDF_CSS_PATH"' EXIT
+fi
+
 if [[ ${MLC_FAKE_RUN} != "yes" ]]; then
   eval "${MLC_RUN_CMD}"
-  #test $? -eq 0 || exit $?
+  test $? -eq 0 || exit $?
 fi
 
 exit 0

@@ -10,6 +10,8 @@ input_mapping:
   skip_pdf: MLC_SKIP_PDF_MAKE
   skip_cover: MLC_SKIP_PDF_COVER
   input: MLC_HTML_FILE_PATH
+  no_notes: MLC_GO_PDF_NO_NOTES
+  page_break_questions: MLC_GO_PDF_PAGE_BREAK_QUESTIONS
   upload: MLC_UPLOAD_PDF
   release: MLC_RELEASE_PDF
 uid: 43bdc18426524e54
@@ -134,7 +136,9 @@ variations:
           MLC_SKIP_PDF_COVER:
             - yes
 
-  vol1: {} 
+  vol1:
+    group: volume
+    default: true
   go-cse,vol1:
     deps:
       - tags: make,pdf,from-html,_go-cse,_vol1
@@ -155,8 +159,10 @@ variations:
             - on
 
 
-  vol2: {} 
-  vol3: {} 
+  vol2:
+    group: volume
+  vol3:
+    group: volume
   go-cse,vol2:
     deps:
       - tags: make,pdf,from-html,_go-cse,_vol2
@@ -291,10 +297,40 @@ variations:
           MLC_SKIP_PDF_MAKE:
             - yes
   go-aptitude:
+    env: {}
+  go-aptitude,vol1:
     deps:
-      - tags: make,pdf,from-html,_go-aptitude
+      - tags: make,pdf,from-html,_go-aptitude,_vol1
         names:
         - pdf-from-html
         skip_if_env:
           MLC_SKIP_PDF_MAKE:
             - yes
+      - tags: upload,pdf,release,_go-aptitude,_vol1
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
+  go-aptitude,vol2:
+    deps:
+      - tags: make,pdf,from-html,_go-aptitude,_vol2
+        names:
+        - pdf-from-html
+        skip_if_env:
+          MLC_SKIP_PDF_MAKE:
+            - yes
+      - tags: upload,pdf,release,_go-aptitude,_vol2
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
+  go-aptitude,vol3:
+    deps:
+      - tags: make,pdf,from-html,_go-aptitude,_vol3
+        names:
+        - pdf-from-html
+        skip_if_env:
+          MLC_SKIP_PDF_MAKE:
+            - yes
+      - tags: upload,pdf,release,_go-aptitude,_vol3
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on

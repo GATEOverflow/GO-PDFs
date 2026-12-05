@@ -27,6 +27,9 @@ variations:
   go-ce:
     env:
       RELEASE_ID: ""
+  go-aptitude:
+    env:
+      RELEASE_ID: "76186216"
   vol1: {}
   go-cse,vol1:
     env:
@@ -39,4 +42,13 @@ variations:
   go-cse,vol3:
     env:
       ASSET_NAME: "volume3.pdf" 
+  go-aptitude,vol1:
+    env:
+      ASSET_NAME: "aptitude-volume1.pdf"
+  go-aptitude,vol2:
+    env:
+      ASSET_NAME: "aptitude-volume2.pdf"
+  go-aptitude,vol3:
+    env:
+      ASSET_NAME: "aptitude-volume3.pdf"
 

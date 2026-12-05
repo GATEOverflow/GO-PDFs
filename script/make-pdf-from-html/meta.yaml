@@ -22,6 +22,8 @@ new_env_keys:
   - MLC_GO_PDFS_OUT
 input_mapping:
   input: MLC_HTML_FILE_PATH
+  no_notes: MLC_GO_PDF_NO_NOTES
+  page_break_questions: MLC_GO_PDF_PAGE_BREAK_QUESTIONS
 default_env:
   MLC_GO_PDF_JS_DELAY: 168800
   MLC_GO_PDF_SCALE: '1.0'
@@ -189,6 +191,22 @@ variations:
       MLC_GO_HTML_FILE_NAME: book_filter1_volume3.html 
       MLC_GO_PDF_SCALE: '1.0'
       MLC_GO_PDF_NAME: filter1_volume3.pdf
+
+  go-aptitude,vol1:
+    env:
+      MLC_GO_HTML_FILE_NAME: book_volume1.html
+      MLC_GO_PDF_TITLE: 'Aptitude Overflow Volume 1: Quantitative Aptitude'
+      MLC_GO_PDF_NAME: aptitude-volume1.pdf
+  go-aptitude,vol2:
+    env:
+      MLC_GO_HTML_FILE_NAME: book_volume2.html
+      MLC_GO_PDF_TITLE: 'Aptitude Overflow Volume 2: English Language'
+      MLC_GO_PDF_NAME: aptitude-volume2.pdf
+  go-aptitude,vol3:
+    env:
+      MLC_GO_HTML_FILE_NAME: book_volume3.html
+      MLC_GO_PDF_TITLE: 'Aptitude Overflow Volume 3: Analytical and Other Aptitude'
+      MLC_GO_PDF_NAME: aptitude-volume3.pdf
 
   go-cse,vol2,with-answers:
     env:
