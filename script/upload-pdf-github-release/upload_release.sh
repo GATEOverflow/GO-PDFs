@@ -1,7 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 
-: "${GH_TOKEN:?GH_TOKEN is required}"
+if [[ -z "${GH_TOKEN:-}" ]] && command -v gh >/dev/null 2>&1; then
+    GH_TOKEN=$(gh auth token 2>/dev/null || true)
+fi
+: "${GH_TOKEN:?GH_TOKEN is required (set it or run gh auth login)}"
 : "${REPO_OWNER:?REPO_OWNER is required}"
 : "${REPO_NAME:?REPO_NAME is required}"
 : "${RELEASE_ID:?RELEASE_ID is required}"
