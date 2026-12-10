@@ -15,18 +15,62 @@ variations:
   go-cse:
     env:
       RELEASE_ID: "161340981"
+  go-da:
+    env:
+      RELEASE_ID: "456348418"
+      ASSET_NAME: "da.pdf"
+  go-em:
+    env:
+      RELEASE_ID: "476708052"
+      ASSET_NAME: "em.pdf"
   go-ece:
     env:
-      RELEASE_ID: ""
+      RELEASE_ID: "406897140"
+      ASSET_NAME: "ece.pdf"
   go-ee:
     env:
-      RELEASE_ID: ""
+      RELEASE_ID: "413468965"
+      ASSET_NAME: "ee.pdf"
   go-me:
     env:
-      RELEASE_ID: ""
+      RELEASE_ID: "413535546"
+      ASSET_NAME: "me.pdf"
   go-ce:
     env:
-      RELEASE_ID: ""
+      RELEASE_ID: "413531365"
+      ASSET_NAME: "ce.pdf"
+  go-ch:
+    env:
+      RELEASE_ID: "476707915"
+      ASSET_NAME: "ch.pdf"
+  go-in:
+    env:
+      RELEASE_ID: "476707969"
+      ASSET_NAME: "in.pdf"
+  go-bt:
+    env:
+      RELEASE_ID: "476708015"
+      ASSET_NAME: "bt.pdf"
+  isro: {}
+  tifr: {}
+  nielit: {}
+  ugcnet: {}
+  go-cse,isro:
+    env:
+      RELEASE_ID: "476708093"
+      ASSET_NAME: "isro.pdf"
+  go-cse,tifr:
+    env:
+      RELEASE_ID: "434920915"
+      ASSET_NAME: "tifr.pdf"
+  go-cse,nielit:
+    env:
+      RELEASE_ID: "434919791"
+      ASSET_NAME: "nielit.pdf"
+  go-cse,ugcnet:
+    env:
+      RELEASE_ID: "434911908"
+      ASSET_NAME: "ugcnet.pdf"
   go-aptitude:
     env:
       RELEASE_ID: "76186216"

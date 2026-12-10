@@ -38,6 +38,10 @@ variations:
         skip_if_env:
           MLC_SKIP_PDF_MAKE:
             - yes
+      - tags: upload,pdf,release,_go-em
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
   go-da:
     deps:
       - tags: make,pdf,from-html,_go-da
@@ -63,19 +67,6 @@ variations:
   nielit: {}
   ugcnet: {}
 
-  go-cse,isro:
-    deps:
-      - tags: make,pdf,from-html,_go-cse,_isro
-        names:
-        - pdf-from-html
-        skip_if_env:
-          MLC_SKIP_PDF_MAKE:
-            - yes
-      - tags: add,pdf,cover,_go-cse,_isro
-        skip_if_env:
-          MLC_SKIP_PDF_COVER:
-            - yes
-
   go-cse,nielit:
     deps:
       - tags: make,pdf,from-html,_go-cse,_nielit
@@ -90,6 +81,10 @@ variations:
         skip_if_env:
           MLC_SKIP_PDF_COVER:
             - yes
+      - tags: upload,pdf,release,_go-cse,_nielit
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
 
   go-cse,tifr:
     deps:
@@ -105,6 +100,10 @@ variations:
         skip_if_env:
           MLC_SKIP_PDF_COVER:
             - yes
+      - tags: upload,pdf,release,_go-cse,_tifr
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
 
   go-cse,ugcnet:
     deps:
@@ -120,6 +119,10 @@ variations:
         skip_if_env:
           MLC_SKIP_PDF_COVER:
             - yes
+      - tags: upload,pdf,release,_go-cse,_ugcnet
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
 
   go-cse,isro:
     deps:
@@ -135,6 +138,10 @@ variations:
         skip_if_env:
           MLC_SKIP_PDF_COVER:
             - yes
+      - tags: upload,pdf,release,_go-cse,_isro
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
 
   vol1:
     group: volume
@@ -280,6 +287,10 @@ variations:
         skip_if_env:
           MLC_SKIP_PDF_MAKE:
             - yes
+      - tags: upload,pdf,release,_go-ch
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
   go-in:
     deps:
       - tags: make,pdf,from-html,_go-in
@@ -288,6 +299,10 @@ variations:
         skip_if_env:
           MLC_SKIP_PDF_MAKE:
             - yes
+      - tags: upload,pdf,release,_go-in
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
   go-bt:
     deps:
       - tags: make,pdf,from-html,_go-bt
@@ -296,6 +311,10 @@ variations:
         skip_if_env:
           MLC_SKIP_PDF_MAKE:
             - yes
+      - tags: upload,pdf,release,_go-bt
+        enable_if_env:
+          MLC_RELEASE_PDF:
+            - on
   go-aptitude:
     env: {}
   go-aptitude,vol1:
